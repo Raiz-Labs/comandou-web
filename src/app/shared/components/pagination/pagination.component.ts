@@ -1,10 +1,10 @@
-import { Component, input, output, computed } from '@angular/core';
-import { LucideAngularModule } from 'lucide-angular';
+import { Component, input, output, computed, ChangeDetectionStrategy } from '@angular/core';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-pagination',
   standalone: true,
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   template: `
     <nav class="paginacao" aria-label="Paginação">
       <button
@@ -13,7 +13,7 @@ import { LucideAngularModule } from 'lucide-angular';
         (click)="pageChange.emit(page() - 1)"
         aria-label="Página anterior"
       >
-        <lucide-icon name="chevron-left" [size]="16" />
+        <svg lucideIcon="chevron-left" [size]="16" />
       </button>
 
       @for (n of numeros(); track n) {
@@ -33,35 +33,50 @@ import { LucideAngularModule } from 'lucide-angular';
         (click)="pageChange.emit(page() + 1)"
         aria-label="Próxima página"
       >
-        <lucide-icon name="chevron-right" [size]="16" />
+        <svg lucideIcon="chevron-right" [size]="16" />
       </button>
     </nav>
   `,
-  styles: [`
-    .paginacao { display: flex; align-items: center; gap: var(--b-space-1); justify-content: center; padding: var(--b-space-4) 0; }
-    .paginacao__seta, .paginacao__num {
-      min-width: 44px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--b-radius-sm);
-      border: 1px solid var(--b-neutral-200);
-      background: transparent;
-      color: var(--b-fg);
-      font-family: var(--b-font-sans);
-      font-size: var(--b-font-size-sm);
-      cursor: pointer;
-      &:hover:not(:disabled) { background-color: var(--b-bg-sunken); }
-      &:disabled { opacity: 0.4; cursor: not-allowed; }
-    }
-    .paginacao__num--ativo {
-      background-color: var(--b-primary-500);
-      border-color: var(--b-primary-500);
-      color: var(--b-fg-inverted);
-      font-weight: var(--b-font-weight-semibold);
-    }
-  `],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styles: [
+    `
+      .paginacao {
+        display: flex;
+        align-items: center;
+        gap: var(--b-space-1);
+        justify-content: center;
+        padding: var(--b-space-4) 0;
+      }
+      .paginacao__seta,
+      .paginacao__num {
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--b-radius-sm);
+        border: 1px solid var(--b-neutral-200);
+        background: transparent;
+        color: var(--b-fg);
+        font-family: var(--b-font-sans);
+        font-size: var(--b-font-size-sm);
+        cursor: pointer;
+        &:hover:not(:disabled) {
+          background-color: var(--b-bg-sunken);
+        }
+        &:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+      }
+      .paginacao__num--ativo {
+        background-color: var(--b-primary-500);
+        border-color: var(--b-primary-500);
+        color: var(--b-fg-inverted);
+        font-weight: var(--b-font-weight-semibold);
+      }
+    `,
+  ],
 })
 export class PaginationComponent {
   readonly page = input.required<number>();

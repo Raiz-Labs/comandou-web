@@ -22,14 +22,14 @@ Cada restaurante acessa pelo seu subdomínio (`restaurante.comandou.com.br`).
 
 | Camada | Tecnologia | Observação |
 |--------|-----------|------------|
-| Framework | Angular v21 | Standalone components obrigatório |
+| Framework | Angular v22 | Standalone components obrigatório |
 | Estado | Angular Signals | Nunca NgRx ou BehaviorSubject para estado global |
-| Formulários | Signal Forms (Angular v21) | Nunca ReactiveFormsModule legado |
+| Formulários | Signal Forms (Angular v22) | Nunca ReactiveFormsModule legado |
 | Dados async | `resource()` API | Para queries simples; Observable apenas se necessário |
 | HTTP | HttpClient + authInterceptor | Sempre via ApiService, nunca HttpClient direto nos components |
 | WebSocket | Socket.io-client | Sempre via SocketService singleton |
 | Estilo | b-system tokens + SCSS | Nunca bibliotecas externas (Material, PrimeNG, etc.) |
-| Ícones | Lucide (CDN) | `<i data-lucide="nome">` com width/height inline |
+| Ícones | @lucide/angular (`LucideDynamicIcon`) | `<svg lucideIcon="nome" [size]="16" />`; ícone novo deve ser registrado em `provideLucideIcons` no `app.config.ts` |
 | Tipografia | Nunito (Google Fonts) | Já carregada no index.html |
 | Deploy | Vercel | Build: `ng build --configuration production` |
 
@@ -76,7 +76,7 @@ src/
 
 ---
 
-## 4. Padrões Angular v21 — Obrigatório Seguir
+## 4. Padrões Angular v22 — Obrigatório Seguir
 
 ### Componentes
 ```typescript
